@@ -1,7 +1,7 @@
 # Installer la borne Cervantes
 
 Ce guide s'adresse à la personne qui installe la borne sur place. Aucune connaissance technique n'est
-nécessaire : on colle une ligne, on répond à trois questions, on attend, on redémarre.
+nécessaire : on colle une ligne, on répond à quelques questions, on attend, on redémarre.
 
 ## Ce qu'il faut avant de commencer
 
@@ -36,6 +36,12 @@ Deux réglages restent à faire à la main, une fois :
      même PC). Voir plus bas pour plusieurs écrans.
    - *Mot de passe d'installation* : celui donné par Clément (rien ne s'affiche pendant la frappe, c'est
      normal).
+   - *Désactiver Smart App Control maintenant ?* (Windows 11 seulement) : répondre **O**. Cette protection
+     de Windows finit par bloquer au hasard les fichiers de la borne, qui tombe alors en panne en pleine
+     exposition (c'est arrivé à Singapour). C'est définitif ; l'antivirus de Windows reste actif.
+     **Prévenir le propriétaire du PC.** Si l'installeur n'y arrive pas, il indique le chemin à suivre :
+     Sécurité Windows > Contrôle des applications et du navigateur > Smart App Control > Désactivé, puis
+     recoller la ligne.
    - *Ouverture de session automatique* : répondre **O**, puis le nom du compte Windows (Entrée pour le
      compte actuel) et son mot de passe (vide s'il n'y en a pas). C'est ce qui permet à la borne de
      redémarrer seule.
