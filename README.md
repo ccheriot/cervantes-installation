@@ -42,6 +42,8 @@ Deux réglages restent à faire à la main, une fois :
      **Prévenir le propriétaire du PC.** Si l'installeur n'y arrive pas, il indique le chemin à suivre :
      Sécurité Windows > Contrôle des applications et du navigateur > Smart App Control > Désactivé, puis
      recoller la ligne.
+     Sur un PC d'essai, on peut répondre **N** puis **O** à *Continuer sans le désactiver ?* : la borne
+     fonctionne tant qu'il ne bloque rien.
    - *Ouverture de session automatique* : répondre **O**, puis le nom du compte Windows (Entrée pour le
      compte actuel) et son mot de passe (vide s'il n'y en a pas). C'est ce qui permet à la borne de
      redémarrer seule.
@@ -83,6 +85,7 @@ Tout se trouve dans le dossier **C:\Borne** :
 | Arrêter la borne (maintenance) | `ARRETER_BORNE.bat` ; redémarrer le PC la relance |
 | Mettre à jour vers la dernière version | `METTRE_A_JOUR.bat` (Internet et mot de passe d'installation) |
 | Changer l'adresse du serveur d'un écran | `CHANGER_SERVEUR.bat` |
+| Remettre le PC comme avant la borne (veille, notifications, démarrage automatique) | `RETABLIR_PC.bat`, puis redémarrer. Les fichiers restent dans C:\Borne ; Smart App Control ne se réactive pas |
 | Essayer sans caméra (une vidéo remplace la caméra) | `ESSAI_CAMERA.bat`, à chaque double-clic : vidéo duo, vidéo solo, caméra réelle. **Revenir à la caméra réelle avant l'ouverture au public.** |
 
 Pour quitter l'écran de la borne au clavier : **Alt + F4**, puis `ARRETER_BORNE.bat` (sinon elle revient
