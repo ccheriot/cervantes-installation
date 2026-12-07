@@ -14,8 +14,8 @@ nécessaire : on télécharge un fichier, on double-clique, on répond à deux q
 
 Deux réglages restent à faire à la main, une fois :
 
-1. **Écran en portrait** : clic droit sur le bureau > Paramètres d'affichage > Orientation de l'affichage
-   > Portrait.
+1. **Écran en portrait** : clic droit sur le bureau > Paramètres d'affichage > Orientation de
+   l'affichage > Portrait.
 2. **Rallumage automatique** : si le lieu coupe le courant la nuit, régler le BIOS du PC pour qu'il se
    rallume seul au retour du courant (option « Restore on AC Power Loss » ou « AC Recovery » sur
    « Power On »). Sans ce réglage, la borne reste éteinte le matin.
@@ -59,21 +59,11 @@ Le détail du cas à plusieurs écrans est plus bas.
 Après le redémarrage, Windows ouvre la session tout seul, le décor de Cervantes apparaît en plein écran
 avec le message « La borne se prépare » pendant quelques minutes, puis « Touchez l'écran pour commencer ».
 
-## Activer le QR code
+## Le QR code
 
-Le QR code qui permet au visiteur de récupérer son portrait sur son téléphone a besoin d'un fichier de
-réglages, `.env`, qui contient les clés du stockage en ligne. Il n'est **pas** dans l'installation (elle est
-publique) : il faut le poser à la main, une fois, sur le PC qui calcule les portraits (borne complète ou
-serveur).
-
-1. Récupérer le fichier `.env` : sur le PC d'essai déjà réglé, il se trouve dans
-   `C:\Borne\custom-photobooth\.env`. Le copier sur une clé USB, ou le demander à Clément Chériot.
-   Ne pas l'envoyer par mail ni le publier : il donne accès au stockage des portraits.
-2. Le copier au même endroit sur le nouveau PC : `C:\Borne\custom-photobooth\.env` (remplacer le fichier
-   s'il existe déjà).
-3. Redémarrer le PC.
-
-Sans ce fichier, la borne fonctionne, mais sans QR code. Une mise à jour garde ce fichier.
+Rien à faire : le QR code qui permet au visiteur de récupérer son portrait sur son téléphone marche
+dès l'installation, il faut seulement que le PC soit **connecté à Internet**. Les portraits sont
+effacés en ligne au bout de 2 jours. Sans Internet, la borne fonctionne, mais sans QR code.
 
 ## Régler sur place
 
@@ -82,7 +72,7 @@ configuration > Paramètres du Tablet PC > **Configurer** (pour associer le tact
 **Étalonner**.
 
 **La caméra.** La page de diagnostic (voir plus bas) affiche le nom de la caméra utilisée. Si le PC en a
-plusieurs et que ce n'est pas la bonne, ajouter dans `C:\Borne\custom-photobooth\.env` une ligne
+plusieurs et que ce n'est pas la bonne, ajouter dans `C:\Borne\custom-photobooth\.env` (le créer avec le Bloc-notes s'il n'existe pas) une ligne
 `CAMERA_PREFEREE=` suivie d'une partie de son nom (par exemple `CAMERA_PREFEREE=Logitech`), puis
 redémarrer.
 
@@ -148,5 +138,5 @@ PC redémarre en dernier recours. Les photos des visiteurs sont effacées de la 
 ## En cas de problème
 
 1. Ouvrir la page de diagnostic (voir plus haut) et faire une capture d'écran.
-2. Envoyer cette capture et le contenu du dossier **C:\Borne\_logs** à Clément Chériot.
+2. Envoyer cette capture et le contenu du dossier `C:\Borne\_logs` à Clément Chériot.
 3. Redémarrer le PC résout la plupart des blocages.
