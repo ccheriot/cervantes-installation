@@ -59,6 +59,21 @@ Le détail du cas à plusieurs écrans est plus bas.
 Après le redémarrage, Windows ouvre la session tout seul, le décor de Cervantes apparaît en plein écran
 avec le message « La borne se prépare » pendant quelques minutes, puis « Touchez l'écran pour commencer ».
 
+## Essayer la borne sur un PC de studio
+
+Pour tester la borne sur un PC qui sert à autre chose, répondre **4** à *Que sera cet ordinateur ?*.
+Tout est installé (même téléchargement), mais **rien ne démarre seul** : pas de lancement à
+l'ouverture de session, pas d'ouverture de session automatique, pas de redémarrage la nuit, et les
+réglages de Windows (veille, notifications, gestes, Windows Update) ne sont pas touchés. Smart App
+Control n'est pas désactivé. Pas besoin de redémarrer à la fin.
+
+- **Lancer** : double-cliquer **Lancer la borne** sur le Bureau (ou `C:\Borne\LANCER_BORNE.bat`). Le
+  premier lancement prend 1 à 3 minutes (« La borne se prépare »).
+- **Arrêter** : **Alt + F4**. La borne s'arrête entièrement et le PC redevient normal.
+- Sans caméra sur ce PC, `C:\Borne\ESSAI_CAMERA.bat` fait passer une vidéo d'essai pour la caméra.
+- Pour en faire plus tard une vraie borne, relancer `INSTALLER_BORNE.bat` et répondre **1** : le
+  téléchargement est gardé.
+
 ## Le QR code
 
 Rien à faire : le QR code qui permet au visiteur de récupérer son portrait sur son téléphone marche
@@ -136,6 +151,10 @@ PC redémarre en dernier recours. Les photos des visiteurs sont effacées de la 
 30 minutes.
 
 ## En cas de problème
+
+Si l'écran d'accueil affiche **« Out of service »** (serveur injoignable, moteur d'image arrêté ou caméra
+absente), la cause est écrite dessous, en anglais : **redémarrer le PC**, la borne repart seule.
+Pendant la création du portrait, une barre dorée avance sous la citation : le calcul suit son cours.
 
 1. Ouvrir la page de diagnostic (voir plus haut) et faire une capture d'écran.
 2. Envoyer cette capture et le contenu du dossier `C:\Borne\_logs` à Clément Chériot.
