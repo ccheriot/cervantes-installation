@@ -20,6 +20,15 @@ Deux réglages restent à faire à la main, une fois :
    rallume seul au retour du courant (option « Restore on AC Power Loss » ou « AC Recovery » sur
    « Power On »). Sans ce réglage, la borne reste éteinte le matin.
 
+## Quoi installer, et où
+
+| Organisation | PC avec la carte graphique | PC d'écran (tactile et caméra) |
+|---|---|---|
+| **Une seule borne** (cas habituel) | choix **1**, borne complète : tout est sur ce PC | aucun |
+| **Plusieurs écrans** | choix **2**, serveur : calcul des portraits, modèles, partage par QR | choix **3** sur chacun : l'écran, la caméra et le tactile |
+
+Le détail du cas à plusieurs écrans est plus bas.
+
 ## Installer
 
 1. **Télécharger** [INSTALLER_BORNE.bat](https://github.com/ccheriot/cervantes-installation/releases/latest/download/INSTALLER_BORNE.bat)
@@ -50,6 +59,39 @@ Deux réglages restent à faire à la main, une fois :
 Après le redémarrage, Windows ouvre la session tout seul, le décor de Cervantes apparaît en plein écran
 avec le message « La borne se prépare » pendant quelques minutes, puis « Touchez l'écran pour commencer ».
 
+## Activer le QR code
+
+Le QR code qui permet au visiteur de récupérer son portrait sur son téléphone a besoin d'un fichier de
+réglages, `.env`, qui contient les clés du stockage en ligne. Il n'est **pas** dans l'installation (elle est
+publique) : il faut le poser à la main, une fois, sur le PC qui calcule les portraits (borne complète ou
+serveur).
+
+1. Récupérer le fichier `.env` : sur le PC d'essai déjà réglé, il se trouve dans
+   `C:\Borne\custom-photobooth\.env`. Le copier sur une clé USB, ou le demander à Clément Chériot.
+   Ne pas l'envoyer par mail ni le publier : il donne accès au stockage des portraits.
+2. Le copier au même endroit sur le nouveau PC : `C:\Borne\custom-photobooth\.env` (remplacer le fichier
+   s'il existe déjà).
+3. Redémarrer le PC.
+
+Sans ce fichier, la borne fonctionne, mais sans QR code. Une mise à jour garde ce fichier.
+
+## Régler sur place
+
+**L'écran tactile.** Si le toucher tombe à côté du doigt, ou sur un autre écran : Panneau de
+configuration > Paramètres du Tablet PC > **Configurer** (pour associer le tactile au bon écran), puis
+**Étalonner**.
+
+**La caméra.** La page de diagnostic (voir plus bas) affiche le nom de la caméra utilisée. Si le PC en a
+plusieurs et que ce n'est pas la bonne, ajouter dans `C:\Borne\custom-photobooth\.env` une ligne
+`CAMERA_PREFEREE=` suivie d'une partie de son nom (par exemple `CAMERA_PREFEREE=Logitech`), puis
+redémarrer.
+
+**Le cadrage.** La caméra au-dessus de l'écran, à hauteur de visage. Deux personnes doivent tenir côte à
+côte dans l'image, visages entiers et bien éclairés de face : pas de fenêtre ni de spot derrière les
+visiteurs. Faire quelques portraits d'essai, seul puis à deux, et regarder si les visages sont reconnus.
+La borne refuse elle-même une photo où elle ne voit pas assez bien les visages, et demande au visiteur de
+se replacer : si cela arrive souvent, revoir la lumière ou la hauteur de la caméra.
+
 ## Vérifier que tout fonctionne
 
 Sur le PC de la borne, ouvrir Chrome (touches **Alt + Tab** pour sortir de l'écran de la borne) à l'adresse :
@@ -71,6 +113,18 @@ Depuis un autre ordinateur du même réseau, la page est à `http://<nom du PC d
    l'installeur demande l'adresse du serveur. Il vérifie que le serveur répond.
 
 Le serveur sert un visiteur à la fois ; les autres écrans affichent l'attente pendant ce temps.
+
+## Avant l'ouverture au public
+
+- [ ] La page de diagnostic dit **Tout est prêt**.
+- [ ] La caméra réelle est en service, pas la vidéo d'essai (`ESSAI_CAMERA.bat`).
+- [ ] Un portrait d'essai complet sur l'écran tactile, puis le QR code scanné avec un téléphone : la
+      page s'ouvre et le bouton **Save** permet d'enregistrer l'image.
+- [ ] Les logiciels qui s'ouvrent au démarrage et pourraient passer devant la borne (Discord, outils de
+      supervision, etc.) sont désactivés : Gestionnaire des tâches > **Applications de démarrage** >
+      Désactiver.
+- [ ] Le BIOS rallume le PC au retour du courant (voir plus haut).
+- [ ] Un redémarrage du PC fait revenir la borne seule, sans toucher à rien.
 
 ## Au quotidien
 
