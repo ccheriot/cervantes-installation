@@ -119,6 +119,22 @@ Depuis un autre ordinateur du même réseau, la page est à `http://<nom du PC d
 
 Le serveur sert un visiteur à la fois ; les autres écrans affichent l'attente pendant ce temps.
 
+Si le nom ne répond pas, donner l'**adresse IP** du serveur, et la réserver sur la box ou le routeur
+pour qu'elle ne change pas. `CHANGER_SERVEUR.bat` la modifie ensuite sur un écran.
+
+### Écrans sans Internet : la clé USB
+
+Les écrans n'ont pas besoin d'Internet pour fonctionner. Pour les installer sans Internet :
+
+1. Sur un PC qui a Internet, télécharger
+   [`PREPARER_CLE_USB.bat`](https://github.com/ccheriot/cervantes-installation/releases/latest/download/PREPARER_CLE_USB.bat),
+   le copier à la racine d'une clé USB (1 Go suffit), et le double-cliquer **depuis la clé**. Il y dépose
+   la dernière version de la borne et Chrome hors ligne, environ 200 Mo.
+2. Sur chaque écran, brancher la clé et double-cliquer **`INSTALLER_DEPUIS_LA_CLE.bat`**, puis choisir **3**.
+
+Pour mettre un écran à jour sans Internet : refaire l'étape 1 avec la clé, puis relancer l'étape 2.
+Le **serveur**, lui, a besoin d'Internet pour s'installer (environ 48 Go de modèles).
+
 ## Avant l'ouverture au public
 
 - [ ] La page de diagnostic dit **Tout est prêt**.
