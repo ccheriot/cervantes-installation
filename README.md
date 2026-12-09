@@ -50,11 +50,16 @@ Le détail du cas à plusieurs écrans est plus bas.
    - *Ouverture de session automatique* : répondre **O**, puis le nom du compte Windows (Entrée pour le
      compte actuel) et son mot de passe (vide s'il n'y en a pas). C'est ce qui permet à la borne de
      redémarrer seule.
+   - *Installer RustDesk ?* (PC de calcul seulement) : répondre **O**. RustDesk permet à Clément Chériot
+     de dépanner la borne à distance. Choisir ensuite un **mot de passe d'accès** (8 caractères au moins),
+     à garder et à ne transmettre qu'à lui. Entrée sans rien taper : il se choisira plus tard dans
+     RustDesk (Réglages, Sécurité, mot de passe permanent).
 4. **Attendre.** Les modèles d'intelligence artificielle se téléchargent (le plus long). La fenêtre peut
    rester longtemps sur la même ligne : ne pas la fermer.
    En cas de coupure (Internet, fenêtre fermée), relancer `INSTALLER_BORNE.bat` : ce qui est déjà
    installé est vérifié et gardé, seul ce qui manque est refait.
-5. À la fin, la fenêtre affiche **INSTALLATION TERMINÉE**. Répondre **O** pour redémarrer.
+5. À la fin, la fenêtre affiche **INSTALLATION TERMINÉE** et l'**identifiant RustDesk** (9 chiffres
+   environ) : le noter avec le mot de passe. Répondre **O** pour redémarrer.
 
 Après le redémarrage, Windows ouvre la session tout seul, le décor de Cervantes apparaît en plein écran
 avec le message « La borne se prépare » pendant quelques minutes, puis « Touchez l'écran pour commencer ».
@@ -157,6 +162,7 @@ Tout se trouve dans le dossier **C:\Borne** :
 | Mettre à jour vers la dernière version | `METTRE_A_JOUR.bat` (Internet), ou relancer `INSTALLER_BORNE.bat` |
 | Changer l'adresse du serveur d'un écran | `CHANGER_SERVEUR.bat` |
 | Remettre le PC comme avant la borne (veille, notifications, démarrage automatique) | `RETABLIR_PC.bat`, puis redémarrer. Les fichiers restent dans C:\Borne ; Smart App Control ne se réactive pas |
+| Préparer un rapport en cas de souci | `RAPPORT.bat` : un zip apparaît sur le Bureau (journaux, état de la borne, réglages sans les mots de passe, état du PC), à envoyer |
 | Essayer sans caméra (une vidéo remplace la caméra) | `ESSAI_CAMERA.bat`, à chaque double-clic : vidéo duo, vidéo solo, caméra réelle. **Revenir à la caméra réelle avant l'ouverture au public.** |
 
 Pour quitter l'écran de la borne au clavier : **Alt + F4**, puis `ARRETER_BORNE.bat` (sinon elle revient
@@ -172,6 +178,9 @@ Si l'écran d'accueil affiche **« Out of service »** (serveur injoignable, mot
 absente), la cause est écrite dessous, en anglais : **redémarrer le PC**, la borne repart seule.
 Pendant la création du portrait, une barre dorée avance sous la citation : le calcul suit son cours.
 
-1. Ouvrir la page de diagnostic (voir plus haut) et faire une capture d'écran.
-2. Envoyer cette capture et le contenu du dossier `C:\Borne\_logs` à Clément Chériot.
+1. **Avant de redémarrer**, double-cliquer sur `RAPPORT.bat` dans C:\Borne (Alt + F4 pour quitter
+   l'écran de la borne). Un fichier `Rapport_borne_….zip` apparaît sur le Bureau : l'envoyer à Clément
+   Chériot. Sur un écran séparé, le lancer sur l'écran en panne : il interroge aussi le PC de calcul.
+2. Si RustDesk est installé, donner aussi son identifiant (il est dans le rapport) : le dépannage peut
+   se faire à distance.
 3. Redémarrer le PC résout la plupart des blocages.
